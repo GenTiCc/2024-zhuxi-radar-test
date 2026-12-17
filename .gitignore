@@ -1,0 +1,24 @@
+# ---- 虚拟环境 / 缓存 ----
+.venv/
+logfile/
+data/
+runs/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+# ---- 大文件 / 二进制产物（不进 Git） ----
+weights/*.pt
+weights/*.part
+asset/
+configs/field_calib.yaml
+*.engine
+*.onnx

@@ -1,0 +1,22 @@
+path:
+  stage_one_path:  "./weights/stage_one.pt"   # YOLOv8n 检测（1 类：car）
+  stage_two_path: "./weights/stage_two.pt"    # YOLOv8n 检测（12 类：B1..B7/R1..R7）
+  stage_three_path: "./weights/stage_three.pt" # YOLOv8n 检测（6 类：灰色战亡）
+  tracker_path: "./configs/bytetrack.yaml"
+
+params:
+  labels: ["B1", "B2", "B3", "B4", "B5", "B7", "R1", "R2", "R3", "R4", "R5", "R7"]
+  stage_one_conf: 0.1      # 一阶段检测置信度（重构后真正生效）
+  stage_two_conf: 0.6      # 二阶段编号分类置信度
+  stage_three_conf: 0.5    # 三阶段灰色检测置信度（重构后真正生效）
+  life_time: 90            # 投票分数衰减周期（帧）
+  device: 0                # 0/1... 表示 GPU 序号；"cpu" 强制 CPU；无 CUDA 时自动回退 cpu
+  half: True               # FP16 推理（仅 GPU 生效）
+  imgsz_stage_one: 640     # 一阶段输入尺寸（大图下可试 960/1280 提升远距离小目标召回）
+  imgsz_roi: 640           # 二/三阶段 ROI 输入尺寸
+  enable_gray: True        # 是否启用三阶段灰色识别
+  warmup: True             # 启动时预热一次，避免首帧卡顿
+
+is_record: False           # 是否录制 4024x3036 原始视频
+record_fps: 19
+record_dir: "./data/train_record"
